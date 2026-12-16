@@ -1,0 +1,19 @@
+name : Pipeline CI Node.js
+
+on:
+    push:
+        branches: [main]
+    pull_request:
+        branches: [main]
+
+jobs:
+    test-and-lint:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Récupérer le code 
+              uses: actions/checkout@v4
+            - name: Installer Node.js
+              uses: actions/setup-node@v4
+            - run: npm ci
+            - run: npm run lint
+            - run: npm test

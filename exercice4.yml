@@ -1,0 +1,24 @@
+name: CI #nom du workflow
+on:
+  pull_request:
+    branches: [ main ]
+  push:
+    branches: [ main ]
+
+jobs: 
+  lint:
+    runs_on: ubuntu_latest # pas runs-on et ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+      - run: npm ci 
+      - run: npm run lint
+
+  test:
+    needs: lint #erreur : lints avec un s
+    runs_on: ubuntu_latest # manque cette ligne
+    steps:
+      - uses: actions/checkout@v4 
+      - uses: actions/setup-node@v4
+      - run: npm ci #installation des dépendances d'abord
+      - run: npm test   
