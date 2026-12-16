@@ -7,7 +7,7 @@ on:
 
 jobs: 
   lint:
-    runs_on: ubuntu_latest # pas runs-on et ubuntu-latest
+    runs-on: ubuntu-latest 
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -16,7 +16,7 @@ jobs:
 
   test:
     needs: lint #erreur : lints avec un s
-    runs_on: ubuntu_latest # manque cette ligne
+    runs-on: ubuntu-latest # manque cette ligne
     steps:
       - uses: actions/checkout@v4 
       - uses: actions/setup-node@v4
