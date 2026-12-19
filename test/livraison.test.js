@@ -14,6 +14,11 @@ describe('calculerFrais', () => {
   it('refuse un montant négatif', () => {
     expect(() => calculerFrais(-5)).toThrow('Montant du panier invalide')
   })
+  
+  it('facture 4,90 euros pour un panier de 49,99 euros', () => {
+    expect(calculerFrais(49.99)).toBe(4.9)
+  })
+
 })
 
 describe('livrison express', ()=> {
